@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Dreamy Look · Book beauty artists near you</title>
+    <meta
+      name="description"
+      content="Dreamy Look helps you find reviewed makeup, hair, nail and mehndi artists near you, see their real work and prices upfront, and send a booking request in minutes."
+    />
+    <meta name="theme-color" content="#fff4f9" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Dreamy Look · Book beauty artists near you" />
+    <meta property="og:description" content="Real work, upfront prices and booking requests in minutes. Made for Android." />
+    <meta property="og:image" content="/img/hero-1200.webp" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <script>
+      document.documentElement.classList.replace("no-js", "js");
+    </script>
+    <link rel="preload" href="/fonts/playfair-regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" data-pic="hero" imagesizes="(min-width: 1024px) 30rem, (min-width: 640px) 60vw, 82vw" fetchpriority="high" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <!-- Icons: Lucide (ISC licence) -->
+    <svg width="0" height="0" class="sprite" aria-hidden="true">
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></symbol>
+      <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.59 2.59A2 2 0 0 0 11.17 2H4a2 2 0 0 0-2 2v7.17a2 2 0 0 0 .59 1.42l8.7 8.7a2.43 2.43 0 0 0 3.42 0l6.58-6.58a2.43 2.43 0 0 0 0-3.42z" /><circle cx="7.5" cy="7.5" r="1" /></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .71-1.53l7-6a2 2 0 0 1 2.58 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol>
+      <symbol id="i-qr" viewBox="0 0 24 24"><rect width="5" height="5" x="3" y="3" rx="1" /><rect width="5" height="5" x="16" y="3" rx="1" /><rect width="5" height="5" x="3" y="16" rx="1" /><path d="M21 16h-3a2 2 0 0 0-2 2v3M21 21v.01M12 7v3a2 2 0 0 1-2 2H7M3 12h.01M12 3h.01M12 16v.01M16 12h1M21 12v.01M12 21v-1" /></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v4M16 2v4" /><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01" /></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /></symbol>
+      <symbol id="i-lang" viewBox="0 0 24 24"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6" /></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.27 21a2 2 0 0 0 3.46 0" /><path d="M3.26 15.33A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.67C19.41 13.96 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.41 5.96-2.74 7.33" /></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /><path d="M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /><path d="M8 16H3v5" /></symbol>
+      <symbol id="i-store" viewBox="0 0 24 24"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4M2 7h20M22 7v3a2 2 0 0 1-2 2 2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7" /></symbol>
+      <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2" /><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" /></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M22 7 13.5 15.5 8.5 10.5 2 17" /><path d="M16 7h6v6" /></symbol>
+      <symbol id="i-badge" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" /><path d="m9 12 2 2 4-4" /></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" /></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" /><path d="M12 18h.01" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+      <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0l1.58 6.14a2 2 0 0 0 1.44 1.44l6.14 1.58a.5.5 0 0 1 0 .96l-6.14 1.58a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z" /></symbol>
+    </svg>
+
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="progress" aria-hidden="true"><span data-progress></span></div>
+
+    <header class="nav" data-nav>
+      <a class="brand" href="#top" aria-label="Dreamy Look, back to top">
+        <img data-pic="logo" sizes="36px" alt="" loading="eager" class="brand-logo" />
+        <span class="brand-name">Dreamy Look</span>
+      </a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#tour">Features</a>
+        <a href="#services">Services</a>
+        <a href="#how">How it works</a>
+        <a href="#artists">For artists</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn btn-primary btn-sm nav-cta" href="#download">Get the app</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu" data-menu-btn>
+        <span></span><span></span>
+      </button>
+    </header>
+    <div class="menu" id="menu" data-menu hidden>
+      <nav aria-label="Sections">
+        <a href="#tour"><span>01</span>Features</a>
+        <a href="#services"><span>02</span>Services</a>
+        <a href="#how"><span>03</span>How it works</a>
+        <a href="#artists"><span>04</span>For artists</a>
+        <a href="#faq"><span>05</span>FAQ</a>
+        <a href="#download"><span>06</span>Get the app</a>
+      </nav>
+    </div>
+
+    <main id="main">
+      <!-- Hero -->
+      <section class="hero" id="top">
+        <div class="hero-bg" aria-hidden="true"><span class="blob blob-1"></span><span class="blob blob-2"></span><span class="blob blob-3"></span></div>
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="pill" data-enter><svg class="ic"><use href="#i-sparkle" /></svg>The beauty booking app · English &amp; हिन्दी</p>
+            <h1 class="h-display" data-split data-enter>Your beauty artist, <em>a few taps</em> away.</h1>
+            <p class="lead" data-enter>
+              Find reviewed makeup, hair, nail and mehndi artists near you. See their real work and prices upfront, then send a request in
+              minutes.
+            </p>
+            <div class="cta-row" data-enter>
+              <a class="btn btn-primary" href="#download" data-magnetic>Get the app <svg class="ic"><use href="#i-arrow" /></svg></a>
+              <a class="btn btn-ghost" href="#tour">See how it works</a>
+            </div>
+            <ul class="hero-points" data-enter>
+              <li><svg class="ic"><use href="#i-shield" /></svg>Reviewed artists</li>
+              <li><svg class="ic"><use href="#i-tag" /></svg>Prices upfront</li>
+              <li><svg class="ic"><use href="#i-home" /></svg>At home or at the saloon</li>
+            </ul>
+          </div>
+
+          <div class="hero-visual">
+            <div class="hero-arch media lqip-hero" data-enter="frame" data-depth>
+              <img
+                data-pic="hero"
+                sizes="(min-width: 1024px) 30rem, (min-width: 640px) 60vw, 82vw"
+                alt="Woman in an ivory silk saree with jasmine in her hair and soft-glam makeup"
+                loading="eager"
+                fetchpriority="high"
+              />
+            </div>
+            <div class="phone hero-phone" data-enter="rise" data-parallax="0.12">
+              <div class="phone-screen media lqip-screen-home">
+                <img data-pic="screen-home" sizes="(min-width: 1024px) 14rem, 38vw" alt="Dreamy Look home screen listing artists near you" />
+              </div>
+            </div>
+            <div class="chip chip-a" data-enter="pop" data-parallax="-0.08">
+              <span class="chip-ic"><svg class="ic"><use href="#i-pin" /></svg></span>
+              <span><b>Nearest first</b><small>Artists ranked by distance</small></span>
+            </div>
+            <div class="chip chip-b" data-enter="pop" data-parallax="0.18">
+              <span class="chip-ic"><svg class="ic"><use href="#i-check" /></svg></span>
+              <span><b>Accepted</b><small>Your appointment is set</small></span>
+            </div>
+          </div>
+        </div>
+        <a class="scroll-cue" href="#intro" aria-label="Scroll to the introduction"><span></span></a>
+      </section>
+
+      <!-- Services marquee -->
+      <div class="marquee" aria-label="Services you can book" data-marquee>
+        <div class="marquee-track">
+          <ul>
+            <li>Bridal makeup</li><li>Party makeup</li><li>HD makeup</li><li>Airbrush makeup</li><li>Saree draping</li><li>Hair styling</li>
+            <li>Hair cutting</li><li>Hair colouring</li><li>Skin care</li><li>Nail art</li><li>Manicure</li><li>Pedicure</li><li>Mehndi</li>
+          </ul>
+          <ul aria-hidden="true">
+            <li>Bridal makeup</li><li>Party makeup</li><li>HD makeup</li><li>Airbrush makeup</li><li>Saree draping</li><li>Hair styling</li>
+            <li>Hair cutting</li><li>Hair colouring</li><li>Skin care</li><li>Nail art</li><li>Manicure</li><li>Pedicure</li><li>Mehndi</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Statement -->
+      <section class="intro" id="intro">
+        <div class="wrap">
+          <p class="eyebrow" data-reveal>Why Dreamy Look</p>
+          <p class="statement" data-scrub-words>
+            Dreamy Look puts the beauty artists around you in one app: their real work, their prices and their free dates. So booking your look
+            is as easy as choosing it.
+          </p>
+        </div>
+      </section>
+
+      <!-- Pinned feature tour -->
+      <section class="tour" id="tour" data-tour aria-labelledby="tour-title">
+        <div class="tour-sticky">
+          <div class="wrap tour-grid">
+            <div class="tour-copy">
+              <p class="eyebrow">For customers</p>
+              <h2 class="h-section" id="tour-title">From <em>“I need an artist”</em> to booked.</h2>
+              <ol class="tour-steps">
+                <li class="tour-step" style="--i: 0">
+                  <span class="tour-num">01</span>
+                  <div>
+                    <h3>Discover artists nearby</h3>
+                    <p>The closest artists come first. Search by name, pick a date to see who is free, or scan an artist's QR card.</p>
+                  </div>
+                  <span class="tour-bar"><span></span></span>
+                </li>
+                <li class="tour-step" style="--i: 1">
+                  <span class="tour-num">02</span>
+                  <div>
+                    <h3>See real work first</h3>
+                    <p>Each profile shows the artist's portfolio, experience, reviews from past bookings and how far away they are.</p>
+                  </div>
+                  <span class="tour-bar"><span></span></span>
+                </li>
+                <li class="tour-step" style="--i: 2">
+                  <span class="tour-num">03</span>
+                  <div>
+                    <h3>Prices you can see</h3>
+                    <p>Choose services or a package and watch the total add up before you send anything. Group prices count each person.</p>
+                  </div>
+                  <span class="tour-bar"><span></span></span>
+                </li>
+                <li class="tour-step" style="--i: 3">
+                  <span class="tour-num">04</span>
+                  <div>
+                    <h3>Request and track</h3>
+                    <p>Your request goes straight to the artist. Follow it from Waiting to Accepted to Done in My Bookings.</p>
+                  </div>
+                  <span class="tour-bar"><span></span></span>
+                </li>
+              </ol>
+            </div>
+
+            <div class="tour-visual">
+              <div class="tour-glow" aria-hidden="true"></div>
+              <div class="phone tour-phone">
+                <div class="phone-screen">
+                  <div class="screen media lqip-screen-home" style="--i: 0">
+                    <img data-pic="screen-home" sizes="(min-width: 900px) 19rem, 52vw" alt="Home screen with search, scan artist card, any date and artists near you" />
+                  </div>
+                  <div class="screen media lqip-screen-profile" style="--i: 1">
+                    <img data-pic="screen-profile" sizes="(min-width: 900px) 19rem, 52vw" alt="Artist profile with distance, experience, starting price and services" />
+                  </div>
+                  <div class="screen media lqip-screen-services" style="--i: 2">
+                    <img data-pic="screen-services" sizes="(min-width: 900px) 19rem, 52vw" alt="Book appointment screen with services, prices and the amount to pay now" />
+                  </div>
+                  <div class="screen media lqip-screen-track" style="--i: 3">
+                    <img data-pic="screen-track" sizes="(min-width: 900px) 19rem, 52vw" alt="My Bookings with requests waiting for the artist" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bento features -->
+      <section class="features" id="features" aria-labelledby="features-title">
+        <div class="wrap">
+          <header class="sec-head">
+            <p class="eyebrow" data-reveal>Made for real life</p>
+            <h2 class="h-section" id="features-title" data-split data-reveal>Small details that make booking <em>feel easy</em>.</h2>
+          </header>
+
+          <div class="bento" data-stagger>
+            <article class="card card-guest" data-reveal data-tilt>
+              <div class="viz viz-guest" aria-hidden="true">
+                <div class="guest-row"><span class="guest-tag">Browsing as guest</span><span class="guest-free">Free</span></div>
+                <div class="otp"><span>4</span><span>8</span><span>1</span><span>9</span><span>2</span><span>6</span></div>
+                <p class="otp-note">One-time code, only when you book</p>
+              </div>
+              <div class="card-body">
+                <span class="card-ic"><svg class="ic"><use href="#i-sparkle" /></svg></span>
+                <h3>No sign‑up to browse</h3>
+                <p>Look through artists, portfolios and prices as a guest. You confirm your mobile number with a one-time code only when you book.</p>
+              </div>
+            </article>
+
+            <article class="card card-qr" data-reveal data-tilt>
+              <div class="viz viz-qr" aria-hidden="true"><svg class="ic"><use href="#i-qr" /></svg><span class="scan-line"></span></div>
+              <h3>Scan an artist's card</h3>
+              <p>Every artist has a QR business card. Scan it to open their profile.</p>
+            </article>
+
+            <article class="card card-date" data-reveal data-tilt>
+              <div class="viz viz-week" aria-hidden="true">
+                <span>M</span><span>T</span><span>W</span><span class="on">T</span><span>F</span><span>S</span><span>S</span>
+              </div>
+              <h3>Search by date</h3>
+              <p>Pick a day and see the artists who are free.</p>
+            </article>
+
+            <article class="card card-mode" data-reveal data-tilt>
+              <div class="viz viz-toggle" aria-hidden="true"><span class="knob"></span><span>At home</span><span>At saloon</span></div>
+              <div>
+                <h3>At home or at the saloon</h3>
+                <p>Choose artists who come to you, or visit them at their place. Each profile says which.</p>
+              </div>
+            </article>
+
+            <article class="card card-lang" data-reveal data-tilt>
+              <div class="viz viz-lang" aria-hidden="true"><span>Aa</span><span lang="hi">अ</span></div>
+              <h3>English &amp; हिन्दी</h3>
+              <p>Switch the whole app between English and Hindi.</p>
+            </article>
+
+            <article class="card card-notify" data-reveal data-tilt>
+              <div class="viz viz-toasts" aria-hidden="true">
+                <span><svg class="ic"><use href="#i-check" /></svg>Your request was accepted</span>
+                <span><svg class="ic"><use href="#i-calendar" /></svg>The artist suggested another date</span>
+                <span><svg class="ic"><use href="#i-bell" /></svg>Your booking is coming up</span>
+              </div>
+              <div>
+                <h3>Updates when it matters</h3>
+                <p>Get notified when an artist accepts, declines or suggests another date.</p>
+              </div>
+            </article>
+
+            <article class="card card-change" data-reveal data-tilt>
+              <div class="viz viz-icons" aria-hidden="true">
+                <span><svg class="ic"><use href="#i-refresh" /></svg></span><span><svg class="ic"><use href="#i-heart" /></svg></span>
+              </div>
+              <h3>Plans change, so can you</h3>
+              <p>Ask to cancel or move a booking, and keep your favourite artists saved.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Horizontal services -->
+      <section class="services" id="services" data-hscroll aria-labelledby="services-title">
+        <div class="services-sticky">
+          <div class="wrap services-head">
+            <div>
+              <p class="eyebrow">Services</p>
+              <h2 class="h-section" id="services-title">Every look, <em>one app</em>.</h2>
+            </div>
+            <p class="services-count" aria-hidden="true"><span data-hcount>01</span> / 05</p>
+          </div>
+          <div class="services-viewport">
+            <div class="services-track" data-htrack>
+              <article class="svc">
+                <div class="svc-media media lqip-service-makeup">
+                  <img data-pic="service-makeup" sizes="(min-width: 900px) 34rem, 82vw" alt="Bridal eye makeup in warm bronze and plum shimmer" />
+                </div>
+                <div class="svc-body">
+                  <p class="svc-eyebrow">01 · Artistry</p>
+                  <h3>Makeup</h3>
+                  <p>Bridal, party, HD and airbrush looks, with saree draping too.</p>
+                  <ul class="tags"><li>Bridal</li><li>Party</li><li>HD</li><li>Airbrush</li><li>Saree draping</li></ul>
+                </div>
+              </article>
+              <article class="svc">
+                <div class="svc-media media lqip-service-hair">
+                  <img data-pic="service-hair" sizes="(min-width: 900px) 34rem, 82vw" alt="Hairstylist pinning jasmine around a braided bun" />
+                </div>
+                <div class="svc-body">
+                  <p class="svc-eyebrow">02 · Haircraft</p>
+                  <h3>Hair</h3>
+                  <p>Cuts, colour and styling, from everyday waves to festive gajra buns.</p>
+                  <ul class="tags"><li>Styling</li><li>Cutting</li><li>Colouring</li></ul>
+                </div>
+              </article>
+              <article class="svc">
+                <div class="svc-media media lqip-service-skincare">
+                  <img data-pic="service-skincare" sizes="(min-width: 900px) 34rem, 82vw" alt="Woman with glowing skin during a calming facial" />
+                </div>
+                <div class="svc-body">
+                  <p class="svc-eyebrow">03 · Radiance</p>
+                  <h3>Skin care</h3>
+                  <p>Facials and skin care sessions before an event, or any day.</p>
+                  <ul class="tags"><li>Facials</li><li>Skin care</li></ul>
+                </div>
+              </article>
+              <article class="svc">
+                <div class="svc-media media lqip-service-nails">
+                  <img data-pic="service-nails" sizes="(min-width: 900px) 34rem, 82vw" alt="Hands with blush, plum and gold-leaf nail art" />
+                </div>
+                <div class="svc-body">
+                  <p class="svc-eyebrow">04 · Detail</p>
+                  <h3>Nails</h3>
+                  <p>Nail art, manicures and pedicures in one request.</p>
+                  <ul class="tags"><li>Nail art</li><li>Manicure</li><li>Pedicure</li></ul>
+                </div>
+              </article>
+              <article class="svc">
+                <div class="svc-media media lqip-service-mehndi">
+                  <img data-pic="service-mehndi" sizes="(min-width: 900px) 34rem, 82vw" alt="Mehndi artist drawing a lotus pattern on a palm" />
+                </div>
+                <div class="svc-body">
+                  <p class="svc-eyebrow">05 · Tradition</p>
+                  <h3>Mehndi</h3>
+                  <p>Fine patterns for weddings, festivals and family celebrations, priced by each artist.</p>
+                  <ul class="tags"><li>Bridal</li><li>Festive</li></ul>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How it works -->
+      <section class="how" id="how" aria-labelledby="how-title">
+        <div class="wrap how-grid">
+          <div class="how-media media arch lqip-about" data-reveal="frame" data-depth>
+            <img data-pic="about" sizes="(min-width: 1024px) 26rem, 80vw" alt="Makeup artist blending blush onto a client in soft studio light" />
+          </div>
+          <div class="how-copy">
+            <p class="eyebrow" data-reveal>How it works</p>
+            <h2 class="h-section" id="how-title" data-split data-reveal>Booked in <em>three</em> steps.</h2>
+            <ol class="steps" data-steps>
+              <li data-reveal>
+                <span class="step-dot">1</span>
+                <div>
+                  <h3>Explore artists</h3>
+                  <p>Browse as a guest and compare work, reviews and prices.</p>
+                </div>
+              </li>
+              <li data-reveal>
+                <span class="step-dot">2</span>
+                <div>
+                  <h3>Send a request</h3>
+                  <p>Pick a date, time and place, and pay the 10% booking fee online.</p>
+                </div>
+              </li>
+              <li data-reveal>
+                <span class="step-dot">3</span>
+                <div>
+                  <h3>Get confirmed</h3>
+                  <p>Your appointment is set once the artist accepts. You pay the rest to the artist directly.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- Booking fee and trust -->
+      <section class="trust" id="booking" aria-labelledby="trust-title">
+        <div class="wrap trust-grid">
+          <div class="fee" data-reveal>
+            <p class="fee-num" aria-hidden="true"><span data-count="10">10</span><i>%</i></p>
+            <h2 id="trust-title" class="fee-text">
+              booking fee, paid online when you send a request. <span>The rest goes straight to your artist.</span>
+            </h2>
+          </div>
+          <ul class="trust-list" data-stagger>
+            <li data-reveal>
+              <span class="trust-ic"><svg class="ic"><use href="#i-shield" /></svg></span>
+              <div>
+                <h3>Reviewed profiles</h3>
+                <p>We check every artist before they appear in search.</p>
+              </div>
+            </li>
+            <li data-reveal>
+              <span class="trust-ic"><svg class="ic"><use href="#i-tag" /></svg></span>
+              <div>
+                <h3>Clear prices</h3>
+                <p>See the total before you send a request.</p>
+              </div>
+            </li>
+            <li data-reveal>
+              <span class="trust-ic"><svg class="ic"><use href="#i-refresh" /></svg></span>
+              <div>
+                <h3>Refund protection</h3>
+                <p>Your fee is refunded if the artist declines, or if you cancel before they accept.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Expanding photo band -->
+      <section class="band" data-expand aria-label="Dreamy Look moments">
+        <div class="band-sticky">
+          <div class="band-frame media lqip-studio">
+            <img data-pic="studio" sizes="100vw" alt="" />
+          </div>
+          <p class="band-text">For weddings, festivals and parties, <em>and every day in between.</em></p>
+        </div>
+      </section>
+
+      <!-- For artists -->
+      <section class="artists" id="artists" aria-labelledby="artists-title">
+        <div class="artists-bg" aria-hidden="true"></div>
+        <div class="wrap artists-grid">
+          <div class="artists-copy">
+            <p class="eyebrow" data-reveal>For beauty professionals</p>
+            <h2 class="h-section" id="artists-title" data-split data-reveal>Grow your beauty business, <em>right from your phone</em>.</h2>
+            <p class="lead" data-reveal>
+              Build a profile customers can trust, get requests from people nearby and manage every booking in one place. Your first month after
+              approval is free, then pick a monthly, 6-month or yearly plan.
+            </p>
+            <ul class="benefits" data-stagger>
+              <li data-reveal><svg class="ic"><use href="#i-store" /></svg>Digital artist profile</li>
+              <li data-reveal><svg class="ic"><use href="#i-qr" /></svg>QR business card</li>
+              <li data-reveal><svg class="ic"><use href="#i-tag" /></svg>Services and packages</li>
+              <li data-reveal><svg class="ic"><use href="#i-inbox" /></svg>Accept or decline requests</li>
+              <li data-reveal><svg class="ic"><use href="#i-calendar" /></svg>Calendar and holidays</li>
+              <li data-reveal><svg class="ic"><use href="#i-chart" /></svg>Earnings at a glance</li>
+              <li data-reveal><svg class="ic"><use href="#i-badge" /></svg>ID and certificate checks</li>
+              <li data-reveal><svg class="ic"><use href="#i-pin" /></svg>Found by people nearby</li>
+            </ul>
+            <ol class="artist-steps" data-reveal>
+              <li><b>Join</b> with your mobile number</li>
+              <li><b>Build</b> your profile. We review it before it goes live</li>
+              <li><b>Accept</b> bookings and get to work</li>
+            </ol>
+          </div>
+          <div class="artists-visual">
+            <div class="artists-arch media arch lqip-artists" data-reveal="frame" data-depth>
+              <img data-pic="artists" sizes="(min-width: 1024px) 26rem, 76vw" alt="Beauty professional in a gold-bordered silk saree in her studio" />
+            </div>
+            <div class="phone artists-phone" data-reveal="rise" data-parallax="0.1">
+              <div class="phone-screen media lqip-screen-studio">
+                <img data-pic="screen-studio" sizes="(min-width: 1024px) 13rem, 36vw" alt="My Studio screen showing how customers see the artist's card" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="faq" id="faq" aria-labelledby="faq-title">
+        <div class="wrap faq-grid">
+          <div>
+            <p class="eyebrow" data-reveal>FAQ</p>
+            <h2 class="h-section" id="faq-title" data-split data-reveal>Good to <em>know</em>.</h2>
+          </div>
+          <div class="faq-list" data-stagger>
+            <details data-reveal>
+              <summary>Do I need to register to explore artists?</summary>
+              <div><p>No. You can browse as a guest. You only sign in, with a one-time code sent to your mobile number, when you want to request an appointment.</p></div>
+            </details>
+            <details data-reveal>
+              <summary>How does confirmation work?</summary>
+              <div><p>You choose your services, date, time and place, and send a request. Your appointment is confirmed only when the artist accepts it. You can follow the status in My Bookings.</p></div>
+            </details>
+            <details data-reveal>
+              <summary>What is the 10% booking fee?</summary>
+              <div><p>It is 10% of the booking total, paid online when you send a request. You pay the remaining amount directly to the artist.</p></div>
+            </details>
+            <details data-reveal>
+              <summary>When can I get a refund?</summary>
+              <div><p>Your booking fee is refunded if the artist declines, or if you cancel before they accept. After the artist accepts, it is refunded if you ask to cancel and they agree. It is not refunded once the service is completed.</p></div>
+            </details>
+            <details data-reveal>
+              <summary>Can I choose home service or studio service?</summary>
+              <div><p>Yes, where the artist offers it. Some artists travel to you, and others welcome you at their saloon. Each profile shows which applies.</p></div>
+            </details>
+            <details data-reveal>
+              <summary>How can beauty professionals join?</summary>
+              <div><p>Register as an artist in the app and add your studio, location, services and prices. Our team reviews your profile before customers can find it. Your first month after approval is free; after that you choose a monthly, 6-month or yearly plan.</p></div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Download -->
+      <section class="download" id="download" aria-labelledby="download-title">
+        <div class="download-bg" aria-hidden="true"><span class="blob blob-1"></span><span class="blob blob-2"></span></div>
+        <div class="phone download-phone download-phone-l" data-parallax="0.14" aria-hidden="true">
+          <div class="phone-screen media lqip-screen-profile"><img data-pic="screen-profile" sizes="13rem" alt="" /></div>
+        </div>
+        <div class="phone download-phone download-phone-r" data-parallax="-0.1" aria-hidden="true">
+          <div class="phone-screen media lqip-screen-track"><img data-pic="screen-track" sizes="13rem" alt="" /></div>
+        </div>
+        <div class="wrap download-inner">
+          <img data-pic="logo" sizes="96px" alt="" class="download-logo" data-reveal />
+          <h2 class="h-display" id="download-title" data-split data-reveal>Your next look <em>starts here</em>.</h2>
+          <p class="lead" data-reveal>Dreamy Look is made for Android phones. Its Google Play listing is coming soon.</p>
+          <div class="cta-row" data-reveal>
+            <span class="btn btn-primary btn-lg is-soon" role="note"><svg class="ic"><use href="#i-phone" /></svg>Coming soon on Google Play</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-grid">
+        <div>
+          <a class="brand" href="#top" aria-label="Dreamy Look, back to top">
+            <img data-pic="logo" sizes="36px" alt="" class="brand-logo" />
+            <span class="brand-name">Dreamy Look</span>
+          </a>
+          <p class="footer-note">Discover beauty professionals near you, see upfront prices and request your next appointment.</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="#tour">Features</a>
+          <a href="#services">Services</a>
+          <a href="#how">How it works</a>
+          <a href="#artists">For artists</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+      </div>
+      <div class="wrap footer-base">
+        <p>© <span data-year>2026</span> Dreamy Look</p>
+        <a href="#top" class="to-top">Back to top <svg class="ic"><use href="#i-arrow" /></svg></a>
+      </div>
+    </footer>
+  </body>
+</html>
