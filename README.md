@@ -1,12 +1,19 @@
-# frontend2: Dreamy Look product page
+# Dreamy Look product page
 
-One fast, animated page that explains the app's features with the real photos and app screenshots.
-Static HTML, CSS and a little TypeScript, built with Vite. No framework runtime.
+One fast, animated page that explains the Dreamy Look app's features with the real photos and app
+screenshots. Static HTML, CSS and a little TypeScript, built with Vite. No framework runtime.
+
+Needs Node 20.19+ or 22.12+ and [pnpm](https://pnpm.io) (npm works too).
 
 ```bash
-pnpm dev:frontend2      # from the repo root, http://localhost:3200
-pnpm build:frontend2    # static site in apps/frontend2/dist, host it anywhere
+pnpm install
+pnpm dev        # http://localhost:3200
+pnpm build      # static site in dist/, host it anywhere (Netlify, Vercel, GitHub Pages, any web server)
+pnpm preview    # serve the built site locally
 ```
+
+Inside the Dreamy Look monorepo this folder is `apps/frontend2`; there you can also run
+`pnpm dev:frontend2` and `pnpm build:frontend2` from the repo root.
 
 ## What makes it fast
 
@@ -36,12 +43,14 @@ pnpm build:frontend2    # static site in apps/frontend2/dist, host it anywhere
 | `src/styles.css` | Design tokens (the app's palette), layout and every animation |
 | `src/scroll.ts` | Lenis and the measure/update loop for scroll effects |
 | `src/effects.ts` | Each effect: reveals, tour, services, steps, photo band, parallax, menu |
-| `scripts/build-assets.mjs` | Makes `public/img`, `public/fonts` and `src/generated` from `apps/website` |
+| `scripts/build-assets.mjs` | Makes `public/img`, `public/fonts` and `src/generated` from the website's source photos and fonts |
 
 ## Changing a photo
 
-Replace the source image in `apps/website/public/images/` (see `apps/website/IMAGES.md`), then run
-`pnpm --filter @gbp/frontend2 assets`. The generated files are committed, so `dev` and `build` do not need it.
+The source photos, screenshots and fonts live in the monorepo's `apps/website`. Replace the image in
+`apps/website/public/images/`, then run `pnpm assets` in this folder. Outside the monorepo, tell the script
+where that folder is: `WEBSITE_DIR=path/to/apps/website pnpm assets`.
+The generated files are committed, so `dev` and `build` do not need this step.
 
 ## Facts on the page
 

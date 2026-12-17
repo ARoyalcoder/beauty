@@ -1,14 +1,16 @@
 /**
- * Turns the real Dreamy Look photos, app screenshots, logo and fonts (kept in apps/website)
- * into small, responsive files for this page:
+ * Turns the real Dreamy Look photos, app screenshots, logo and fonts (kept in the monorepo's
+ * apps/website) into small, responsive files for this page:
  *   public/img/<name>-<width>.avif|webp   responsive photo sizes
  *   public/fonts/*.woff2                  Latin subsets of the brand fonts
  *   src/generated/lqip.css                tiny blurred previews shown while photos load
  *   src/generated/images.json             real width and height of every source image
  *
  * Run with `pnpm assets` after changing a source image. Output is committed, so a normal
- * `pnpm dev` or `pnpm build` does not need it.
+ * `pnpm dev` or `pnpm build` does not need it. Outside the monorepo, point WEBSITE_DIR at a
+ * copy of apps/website: `WEBSITE_DIR=../dreamy/apps/website pnpm assets`.
  */
+import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -16,7 +18,15 @@ import sharp from "sharp";
 import subsetFont from "subset-font";
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const website = path.join(root, "..", "website");
+const website = path.resolve(root, process.env.WEBSITE_DIR ?? path.join("..", "website"));
+if (!existsSync(path.join(website, "public", "images"))) {
+  console.error(
+    `Source photos not found in ${website}.\n` +
+      "Set WEBSITE_DIR to the Dreamy Look website folder (apps/website in the monorepo). " +
+      "The generated images are already committed, so dev and build work without this step.",
+  );
+  process.exit(1);
+}
 const imgOut = path.join(root, "public", "img");
 const fontOut = path.join(root, "public", "fonts");
 const genOut = path.join(root, "src", "generated");
