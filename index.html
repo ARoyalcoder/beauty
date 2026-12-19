@@ -16,6 +16,10 @@
     <link rel="icon" type="image/png" href="/favicon.png" />
     <script>
       document.documentElement.classList.replace("no-js", "js");
+      // If the page script has not started after 4 s (blocked, failed or very slow), show everything instead of leaving it hidden.
+      setTimeout(function () {
+        if (!document.documentElement.hasAttribute("data-ready")) document.documentElement.classList.add("stalled");
+      }, 4000);
     </script>
     <link rel="preload" href="/fonts/playfair-regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/inter-regular.woff2" as="font" type="font/woff2" crossorigin />
@@ -61,7 +65,7 @@
         <a href="#artists">For artists</a>
         <a href="#faq">FAQ</a>
       </nav>
-      <a class="btn btn-primary btn-sm nav-cta" href="#download">Get the app</a>
+      <a class="btn btn-primary btn-sm nav-cta" href="#download">Coming soon</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu" data-menu-btn>
         <span></span><span></span>
       </button>
@@ -73,7 +77,7 @@
         <a href="#how"><span>03</span>How it works</a>
         <a href="#artists"><span>04</span>For artists</a>
         <a href="#faq"><span>05</span>FAQ</a>
-        <a href="#download"><span>06</span>Get the app</a>
+        <a href="#download"><span>06</span>Download</a>
       </nav>
     </div>
 
@@ -83,14 +87,14 @@
         <div class="hero-bg" aria-hidden="true"><span class="blob blob-1"></span><span class="blob blob-2"></span><span class="blob blob-3"></span></div>
         <div class="wrap hero-grid">
           <div class="hero-copy">
-            <p class="pill" data-enter><svg class="ic"><use href="#i-sparkle" /></svg>The beauty booking app · English &amp; हिन्दी</p>
+            <p class="pill" data-enter><svg class="ic"><use href="#i-sparkle" /></svg>The booking app, in English &amp; हिन्दी</p>
             <h1 class="h-display" data-split data-enter>Your beauty artist, <em>a few taps</em> away.</h1>
             <p class="lead" data-enter>
               Find reviewed makeup, hair, nail and mehndi artists near you. See their real work and prices upfront, then send a request in
               minutes.
             </p>
             <div class="cta-row" data-enter>
-              <a class="btn btn-primary" href="#download" data-magnetic>Get the app <svg class="ic"><use href="#i-arrow" /></svg></a>
+              <a class="btn btn-primary" href="#download" data-magnetic>Coming soon on Google Play <svg class="ic"><use href="#i-arrow" /></svg></a>
               <a class="btn btn-ghost" href="#tour">See how it works</a>
             </div>
             <ul class="hero-points" data-enter>
@@ -405,9 +409,10 @@
         <div class="wrap trust-grid">
           <div class="fee" data-reveal>
             <p class="fee-num" aria-hidden="true"><span data-count="10">10</span><i>%</i></p>
-            <h2 id="trust-title" class="fee-text">
+            <h2 id="trust-title" class="sr-only">A simple 10% booking fee</h2>
+            <p class="fee-text">
               booking fee, paid online when you send a request. <span>The rest goes straight to your artist.</span>
-            </h2>
+            </p>
           </div>
           <ul class="trust-list" data-stagger>
             <li data-reveal>

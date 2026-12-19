@@ -44,7 +44,16 @@ export function splitHeadings(): void {
 /** Hero content animates in right after the first paint. */
 export function enter(): void {
   const els = $$("[data-enter]");
-  requestAnimationFrame(() => requestAnimationFrame(() => els.forEach((el) => el.classList.add("is-in"))));
+  let shown = false;
+  const show = () => {
+    if (shown) return;
+    shown = true;
+    els.forEach((el) => el.classList.add("is-in"));
+  };
+  // Two frames let the hidden state paint first, so the entrance animates. Browsers do not run frames in a
+  // background tab, so a timer shows the hero anyway.
+  requestAnimationFrame(() => requestAnimationFrame(show));
+  window.setTimeout(show, 250);
 }
 
 /** Everything marked data-reveal animates in once, when it scrolls into view. */

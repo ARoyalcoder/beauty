@@ -42,3 +42,6 @@ menu();
 pointer();
 
 for (const el of document.querySelectorAll("[data-year]")) el.textContent = String(new Date().getFullYear());
+
+// Tells the stall guard in index.html that the script is running.
+document.documentElement.setAttribute("data-ready", "");

@@ -43,13 +43,13 @@ Inside the Dreamy Look monorepo this folder is `apps/frontend2`; there you can a
 | `src/styles.css` | Design tokens (the app's palette), layout and every animation |
 | `src/scroll.ts` | Lenis and the measure/update loop for scroll effects |
 | `src/effects.ts` | Each effect: reveals, tour, services, steps, photo band, parallax, menu |
-| `scripts/build-assets.mjs` | Makes `public/img`, `public/fonts` and `src/generated` from the website's source photos and fonts |
+| `source/` | Original photos, app screenshots, logo and fonts (not served; the asset script reads them) |
+| `scripts/build-assets.mjs` | Makes `public/img`, `public/fonts` and `src/generated` from `source/` |
 
 ## Changing a photo
 
-The source photos, screenshots and fonts live in the monorepo's `apps/website`. Replace the image in
-`apps/website/public/images/`, then run `pnpm assets` in this folder. Outside the monorepo, tell the script
-where that folder is: `WEBSITE_DIR=path/to/apps/website pnpm assets`.
+Every image the page uses is in this folder. Replace the original in `source/images/` (keep the file name),
+then run `pnpm assets`. It rebuilds the AVIF/WebP sizes in `public/img`, the blurred previews and the image sizes.
 The generated files are committed, so `dev` and `build` do not need this step.
 
 ## Facts on the page
@@ -58,3 +58,14 @@ Every claim comes from the app code: guest browsing, one-time code at booking, d
 date search, QR artist cards, home or saloon service, English and Hindi, the 10% booking fee and its
 refund rules, artist review before listing, and the first free month with monthly, 6-month or yearly plans.
 The download button says "Coming soon" until the Google Play listing is live.
+
+## Publishing (GitHub Pages, dreamylook.shop)
+
+Publish the **built** site, never the source folder: the source `index.html` points at `/src/main.ts` and
+unexpanded `<img data-pic>` tags, so served as-is it has no images, fonts or working script.
+`.github/workflows/deploy.yml` builds the page and deploys `dist/` on every push to `main`.
+One-time setup: repo **Settings → Pages → Build and deployment → Source: GitHub Actions**, and keep the custom
+domain `dreamylook.shop` there (`public/CNAME` also carries it).
+
+When the Google Play listing is live, point the three "Coming soon" buttons (header, hero, download section)
+at it and change their text back to "Get the app".
