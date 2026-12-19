@@ -69,3 +69,18 @@ domain `dreamylook.shop` there (`public/CNAME` also carries it).
 
 When the Google Play listing is live, point the three "Coming soon" buttons (header, hero, download section)
 at it and change their text back to "Get the app".
+
+## Legal pages and sitemap
+
+`privacy/`, `terms/`, `refund-policy/` and `delete-account/` are plain HTML pages (shared header and footer in
+`partials/`, included with `<!--include:name-->`) built next to the home page, so they live at `/privacy/`, `/terms/` and so on.
+The text comes from the app's own policy text; have a lawyer read it before launch, and change it whenever the app's
+rules change. `public/sitemap.xml` lists every page and `public/robots.txt` points to it: add a new page to both,
+and update the `lastmod` dates when a page changes.
+
+## Contact page
+
+`contact/` shows the real ways to reach the team that exist in the app (Help & Support, complaints, data requests,
+copyright notices, joining as an artist). To also show an email, phone number, WhatsApp link or address, fill them
+in `contact.config.json`; only the filled-in ones appear (the phone and WhatsApp number need the country code,
+for example `+91…`). Left empty, the page sends people to Help & Support in the app.
