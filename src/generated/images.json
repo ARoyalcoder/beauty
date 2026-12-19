@@ -58,5 +58,45 @@
   "logo": {
     "width": 512,
     "height": 512
+  },
+  "art-support": {
+    "width": 348,
+    "height": 460
+  },
+  "art-refund": {
+    "width": 630,
+    "height": 285
+  },
+  "art-flower-left": {
+    "width": 291,
+    "height": 321
+  },
+  "art-flower-right": {
+    "width": 315,
+    "height": 261
+  },
+  "look-bridal": {
+    "width": 480,
+    "height": 480
+  },
+  "look-party": {
+    "width": 480,
+    "height": 480
+  },
+  "look-hd": {
+    "width": 480,
+    "height": 480
+  },
+  "look-hair": {
+    "width": 480,
+    "height": 480
+  },
+  "look-nails": {
+    "width": 480,
+    "height": 480
+  },
+  "look-manicure": {
+    "width": 480,
+    "height": 480
   }
 }

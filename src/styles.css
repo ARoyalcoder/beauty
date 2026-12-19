@@ -2216,3 +2216,100 @@ details > div {
     position: relative;
   }
 }
+
+/* ───────────────────────── Popular looks (the app's own service photos) */
+.looks {
+  padding-block: clamp(3.5rem, 10svh, 6.5rem);
+}
+.looks-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.6vw, 1.25rem);
+}
+.look {
+  display: grid;
+  gap: 0.6rem;
+  text-align: center;
+}
+.look-img {
+  aspect-ratio: 1;
+  border-radius: 1.25rem;
+  box-shadow: var(--shadow-soft);
+  transition:
+    transform 0.6s var(--ease),
+    box-shadow 0.6s var(--ease);
+}
+.look-img img {
+  transition:
+    opacity 0.8s var(--ease),
+    scale 0.9s var(--ease);
+}
+.look figcaption {
+  font-family: var(--display);
+  font-size: clamp(0.95rem, 1.3vw, 1.1rem);
+  line-height: 1.2;
+  color: var(--plum);
+}
+@media (hover: hover) and (pointer: fine) {
+  .look:hover .look-img {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lift);
+  }
+  .look:hover .look-img img {
+    scale: 1.06;
+  }
+}
+@media (max-width: 899px) {
+  .looks-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 1.25rem;
+  }
+}
+
+/* ───────────────────────── Illustrations from the app */
+.fee-art,
+.faq-art {
+  display: block;
+}
+.fee-art img,
+.faq-art img,
+.flower img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.fee-art {
+  width: min(14rem, 100%);
+  margin-top: 1rem;
+}
+.faq-art {
+  /* The source illustration is cut off at its right and bottom edge, so both fade out softly */
+  -webkit-mask-image: linear-gradient(90deg, #000 70%, transparent), linear-gradient(180deg, #000 88%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, #000 70%, transparent), linear-gradient(180deg, #000 88%, transparent);
+  mask-composite: intersect;
+  width: min(13rem, 100%);
+  margin-top: clamp(1.25rem, 4svh, 2.5rem);
+}
+.flower {
+  position: absolute;
+  z-index: -1;
+  bottom: 0;
+  width: clamp(5rem, 11vw, 10rem);
+  pointer-events: none;
+  opacity: 0.9;
+}
+.flower-l {
+  left: 0;
+}
+.flower-r {
+  right: 0;
+}
+@media (max-width: 899px) {
+  .faq-art {
+    display: none;
+  }
+}
+html.stalled .media img {
+  opacity: 1;
+}

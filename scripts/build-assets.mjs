@@ -39,6 +39,17 @@ const images = [
   ["images/screen-track.webp", "screen-track", [360, 720]],
   ["images/screen-studio.webp", "screen-studio", [360, 720]],
   ["brand/logo-emblem.png", "logo", [96, 192]],
+  // The app's own illustrations (transparent, so no blurred preview) and service-category photos.
+  ["art/support.webp", "art-support", [348]],
+  ["art/refund.webp", "art-refund", [315, 630]],
+  ["art/flower-left.webp", "art-flower-left", [291]],
+  ["art/flower-right.webp", "art-flower-right", [315]],
+  ["looks/bridal-makeup.jpg", "look-bridal", [240, 480]],
+  ["looks/party-makeup.jpg", "look-party", [240, 480]],
+  ["looks/hd-makeup.jpg", "look-hd", [240, 480]],
+  ["looks/hair-styling.jpg", "look-hair", [240, 480]],
+  ["looks/nail-art.jpg", "look-nails", [240, 480]],
+  ["looks/manicure.jpg", "look-manicure", [240, 480]],
 ];
 
 /** Every character the page uses, plus room for small copy edits. */
@@ -68,6 +79,7 @@ const lqip = [];
 for (const [src, name, widths] of images) {
   const raw = await readFile(path.join(source, src));
   const isScreen = name.startsWith("screen-");
+  const isArt = name.startsWith("art-");
   const input = isScreen
     ? await sharp(raw).extract({ left: 0, top: 0, width: 780, height: SCREEN_HEIGHT }).png().toBuffer()
     : raw;
@@ -76,11 +88,16 @@ for (const [src, name, widths] of images) {
 
   for (const w of widths.filter((w) => w <= meta.width)) {
     const resized = sharp(input).resize({ width: w, withoutEnlargement: true });
-    await resized.clone().avif({ quality: name === "logo" ? 70 : isScreen ? 64 : 52, effort: 6 }).toFile(path.join(imgOut, `${name}-${w}.avif`));
-    await resized.clone().webp({ quality: isScreen ? 84 : 74, effort: 6 }).toFile(path.join(imgOut, `${name}-${w}.webp`));
+    await resized.clone().avif({ quality: name === "logo" ? 70 : isScreen ? 64 : isArt ? 66 : 52, effort: 6 }).toFile(path.join(imgOut, `${name}-${w}.avif`));
+    await resized.clone().webp({ quality: isScreen ? 84 : isArt ? 86 : 74, effort: 6 }).toFile(path.join(imgOut, `${name}-${w}.webp`));
   }
   if (name === "logo") {
     await sharp(input).resize(64).png({ compressionLevel: 9, palette: true }).toFile(path.join(root, "public", "favicon.png"));
+    continue;
+  }
+
+  if (isArt) {
+    console.log(`${name}: ${meta.width}×${meta.height}`);
     continue;
   }
 

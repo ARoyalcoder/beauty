@@ -43,7 +43,7 @@ Inside the Dreamy Look monorepo this folder is `apps/frontend2`; there you can a
 | `src/styles.css` | Design tokens (the app's palette), layout and every animation |
 | `src/scroll.ts` | Lenis and the measure/update loop for scroll effects |
 | `src/effects.ts` | Each effect: reveals, tour, services, steps, photo band, parallax, menu |
-| `source/` | Original photos, app screenshots, logo and fonts (not served; the asset script reads them) |
+| `source/` | Original photos, app screenshots, illustrations, service-look photos, logo and fonts (not served; the asset script reads them). `source/art` and `source/looks` come from the app itself |
 | `scripts/build-assets.mjs` | Makes `public/img`, `public/fonts` and `src/generated` from `source/` |
 
 ## Changing a photo
