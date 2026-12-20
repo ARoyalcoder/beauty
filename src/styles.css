@@ -361,16 +361,10 @@ button {
   text-decoration: none;
 }
 .brand-logo {
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 50%;
-  box-shadow: 0 4px 12px -4px rgb(125 15 82 / 0.35);
-}
-.brand-name {
-  font-family: var(--display);
-  font-size: 1.3rem;
-  color: var(--plum);
-  letter-spacing: -0.01em;
+  display: block;
+  height: 2.5rem;
+  width: auto;
+  aspect-ratio: 2000 / 667;
 }
 .nav-links {
   display: flex;
@@ -2084,11 +2078,11 @@ details > div {
 .download-inner .lead {
   margin-inline: auto;
 }
+/* The wordmark's background is transparent (see scripts/build-assets.mjs), so it sits on the section colour. */
 .download-logo {
-  width: 5rem;
-  height: 5rem;
-  border-radius: 50%;
-  box-shadow: var(--shadow-soft);
+  width: min(19rem, 75vw);
+  height: auto;
+  aspect-ratio: 2000 / 667;
 }
 .download-phone {
   position: absolute;
@@ -2117,8 +2111,8 @@ details > div {
   border-top: 1px solid var(--line);
   color: var(--muted);
 }
-.footer .brand-name {
-  color: var(--plum);
+.footer .brand-logo {
+  height: 2.25rem;
 }
 .footer-grid {
   display: flex;

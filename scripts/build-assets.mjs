@@ -38,7 +38,7 @@ const images = [
   ["images/screen-services.webp", "screen-services", [360, 720]],
   ["images/screen-track.webp", "screen-track", [360, 720]],
   ["images/screen-studio.webp", "screen-studio", [360, 720]],
-  ["brand/logo-emblem.png", "logo", [96, 192]],
+  ["brand/logo-wordmark.webp", "logo", [240, 480, 960]],
   // The app's own illustrations (transparent, so no blurred preview) and service-category photos.
   ["art/support.webp", "art-support", [348]],
   ["art/refund.webp", "art-refund", [315, 630]],
@@ -71,6 +71,28 @@ const fonts = [
  */
 const SCREEN_HEIGHT = 1664;
 
+/**
+ * The wordmark was drawn on a white background, which showed as a white box on the pink sections.
+ * Turning white into transparency lets it sit on any section colour. Each pixel's alpha is how far
+ * it is from white, and its colour is recovered by removing the white it was blended with.
+ */
+async function whiteToAlpha(buffer) {
+  const { data, info } = await sharp(buffer).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  for (let i = 0; i < data.length; i += 4) {
+    const min = Math.min(data[i], data[i + 1], data[i + 2]);
+    const alpha = (255 - min) / 255;
+    if (alpha < 0.03) {
+      data[i + 3] = 0;
+      continue;
+    }
+    for (let c = 0; c < 3; c++) {
+      data[i + c] = Math.max(0, Math.min(255, Math.round((data[i + c] - 255) / alpha + 255)));
+    }
+    data[i + 3] = Math.round(alpha * 255);
+  }
+  return sharp(data, { raw: info }).png().toBuffer();
+}
+
 await Promise.all([imgOut, fontOut, genOut].map((d) => mkdir(d, { recursive: true })));
 
 const sizes = {};
@@ -85,14 +107,21 @@ for (const [src, name, widths] of images) {
     : raw;
   const meta = await sharp(input).metadata();
   sizes[name] = { width: meta.width, height: meta.height };
+  // The served wordmark has its white background removed; the favicon below keeps the original.
+  const served = name === "logo" ? await whiteToAlpha(input) : input;
 
   for (const w of widths.filter((w) => w <= meta.width)) {
-    const resized = sharp(input).resize({ width: w, withoutEnlargement: true });
+    const resized = sharp(served).resize({ width: w, withoutEnlargement: true });
     await resized.clone().avif({ quality: name === "logo" ? 70 : isScreen ? 64 : isArt ? 66 : 52, effort: 6 }).toFile(path.join(imgOut, `${name}-${w}.avif`));
     await resized.clone().webp({ quality: isScreen ? 84 : isArt ? 86 : 74, effort: 6 }).toFile(path.join(imgOut, `${name}-${w}.webp`));
   }
   if (name === "logo") {
-    await sharp(input).resize(64).png({ compressionLevel: 9, palette: true }).toFile(path.join(root, "public", "favicon.png"));
+    // The tab icon is the crown from the wordmark: the full wordmark is unreadable at 64px.
+    await sharp(input)
+      .extract({ left: 40, top: 55, width: 350, height: 200 })
+      .resize(64, 64, { fit: "contain", background: { r: 255, g: 255, b: 255, alpha: 1 } })
+      .png({ compressionLevel: 9, palette: true })
+      .toFile(path.join(root, "public", "favicon.png"));
     continue;
   }
 
